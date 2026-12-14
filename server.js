@@ -36,9 +36,9 @@ app.use(session({
   resave: false, saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" }
 }));
-app.use(express.static(path.join(__dirname, "public")));
-app.get("/scan", (req, res) => res.sendFile(path.join(__dirname, "public/index.html")));
-
+app.use(express.static(__dirname));
+app.get("/scan", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
+app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
 function admin(req, res, next) {
   if (!req.session.admin) return res.status(401).json({ error: "Admin login required" });
   next();
