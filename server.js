@@ -5,6 +5,7 @@ const Database = require("better-sqlite3");
 const QRCode = require("qrcode");
 const path = require("path");
 
+const app = express();
 app.set("trust proxy", 1);
 const db = new Database("gulshan.sqlite");
 const PORT = process.env.PORT || 3000;
